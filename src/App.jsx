@@ -59,6 +59,7 @@ const routers = createBrowserRouter([
           </ProtectedRoute>
         ),
       },
+
       { path: "*", element: <NotFoundPage /> },
     ],
   },
@@ -82,7 +83,6 @@ const routers = createBrowserRouter([
           </AuthProtectedRoute>
         ),
       },
-      
     ],
   },
 ]);

@@ -5,7 +5,7 @@ import {
   toggleFollowApi,
 } from "../Services/userDataService.js";
 import userImage from "../assets/Profile_avatar_placeholder_large.png";
-import { Button, Input } from "@heroui/react"; // استخدمي المكتبة اللي شغالة بيها
+import { Button, Input } from "@heroui/react";
 import {
   IoArrowBack,
   IoSearchOutline,
@@ -87,33 +87,31 @@ export default function AllSuggestions() {
                 key={user._id}
                 className="flex items-center justify-between p-5 rounded-2xl border border-gray-50 hover:shadow-md transition-all bg-white"
               >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-1">
                   <img
                     src={user.photo || userImage}
                     className="w-14 h-14 rounded-full object-cover shadow-sm"
                     alt={user.name}
                   />
                   <div className="flex flex-col">
-                    <span className="font-bold text-gray-800 text-lg">
+                    <span className="font-bold text-gray-800 text-xs">
                       {user.name}
                     </span>
-                    <span className="text-sm text-gray-400">
+                    <span className="text-xs text-gray-400">
                       @{user.username}
                     </span>
                     <div className="flex items-center gap-1 mt-1 text-gray-400 text-xs">
-                      <i className="fa-solid fa-user text-[10px]"></i>
                       <span>{user.followersCount || 0} followers</span>
                     </div>
                   </div>
                 </div>
 
-                <Button
+                <button
                   onClick={() => handleFollow(user._id)}
-                  variant="bordered"
-                  className="border-blue-700 text-blue-700 font-bold rounded-xl hover:bg-blue-700 hover:text-white transition-all flex items-center gap-2"
+                  className="bg-[#E7F3FF] text-[#1877F2] px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-[#1877F2] hover:text-white transition-all active:scale-95 cursor-pointer"
                 >
-                  <IoPersonAddOutline /> Follow
-                </Button>
+                  Follow
+                </button>
               </div>
             ))}
           </div>

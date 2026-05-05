@@ -9,7 +9,6 @@ export default function SidebarMenu() {
   const menuItems = [
     { name: "Feed", icon: <MdFeed />, path: "/" },
     { name: "My Posts", icon: <BsStars />, path: "/profile" },
-    { name: "Saved", icon: <FaBookmark />, path: "/saved" },
   ];
 
   return (

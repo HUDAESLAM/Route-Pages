@@ -66,10 +66,10 @@ export default function Profile() {
   };
 
   useEffect(() => {
-    if (userData?._id) {
+    if (userData?.id) {
       getProfileData();
     }
-  }, [userData?._id]);
+  }, [userData?.id]);
 
   if (loading && !posts.length) return <LoadingScreen />;
 
@@ -115,7 +115,7 @@ export default function Profile() {
                 </div>
               </div>
 
-              <div className="flex gap-4 mt-8">
+              <div className="flex flex-col lg:flex-row gap-4 mt-8">
                 {[
                   { label: "FOLLOWERS", count: userData?.followersCount || 0 },
                   { label: "FOLLOWING", count: userData?.followingCount || 0 },
@@ -137,17 +137,16 @@ export default function Profile() {
             </div>
 
             <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-6">
-              {/* About Box */}
               <div className="md:col-span-7 bg-[#f4f7fe]/50 p-8 rounded-[2rem] border border-gray-50 shadow-inner">
-                <h3 className="text-sm  text-[#1b2559] mb-3 uppercase tracking-widest">
+                <h3 className="text-sm  text-[#1b2559] mb-3 uppercase ">
                   About
                 </h3>
-                <div className="space-y-5">
+                <div className="space-y-4 md:space-y-6 mt-2">
                   <div className="flex items-center gap-2 text-gray-600">
                     <div className="flex items-center justify-center  text-blue-500">
                       <CiMail className="text-lg" />
                     </div>
-                    <span className="text-sm font-bold text-[#1b2559]">
+                    <span className="text-sm font-bold text-[#1b2559] break-all">
                       {userData?.email}
                     </span>
                   </div>
@@ -162,7 +161,6 @@ export default function Profile() {
                 </div>
               </div>
 
-              {/* Counts Grid */}
               <div className="md:col-span-5 space-y-4">
                 <div className="bg-[#eef2ff] p-6 rounded-2xl border border-blue-50 relative overflow-hidden group">
                   <p className="text-[10px]  text-blue-500 uppercase mb-1">
@@ -191,7 +189,6 @@ export default function Profile() {
           </div>
         </div>
 
-        {/* --- Tabs Bar --- */}
         <div className="bg-white p-3 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
           <div className="flex gap-2 bg-[#f4f7fe] p-1.5 rounded-xl">
             <button
@@ -220,7 +217,6 @@ export default function Profile() {
           </span>
         </div>
 
-        {/* --- Feed Section --- */}
         <div className="space-y-6">
           {(activeTab === "posts" ? posts : bookmarks).length > 0 ? (
             (activeTab === "posts" ? posts : bookmarks).map((p) => (

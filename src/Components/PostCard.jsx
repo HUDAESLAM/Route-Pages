@@ -44,11 +44,12 @@ export default function PostCard({ post, commentLimit, callback }) {
   };
 
   return (
-    <div className="bg-white w-full rounded-md shadow-md h-auto py-3 px-3 my-5 overflow-hidden">
+    <div className="bg-white w-full rounded-xl shadow-lg py-3 px-3  overflow-hidden">
       <div className="w-full h-16 flex justify-between items-center">
+        
         <PostHeader
           photo={post.user.photo}
-          name={post.user.name}
+          name={post.user.name} 
           date={post.createdAt}
         />
 
@@ -102,31 +103,26 @@ export default function PostCard({ post, commentLimit, callback }) {
 
       <PostFooter postId={post.id} commentNumber={post.comments?.length} />
 
-      <div className="flex flex-col gap-3 mt-4 border-t border-gray-50 pt-4">
+      <div className="flex flex-col gap-3 mt-4 border-t border-gray-100 pt-4 mb-4">
         {comments?.length > 0 &&
-          comments
-            .slice(0, commentLimit)
-            .map((comment) => (
-              <Comment
-                key={comment._id}
-                postUserId={post.user._id}
-                comment={comment}
-                postId={post._id}
-                onUpdate={(content) =>
-                  handleCommentUpdate(content, comment._id)
-                }
-              />
-            ))}
+          comments.slice(0, commentLimit).map((comment) => (
+            <Comment
+              key={comment._id}
+              comment={comment}
+              postId={post._id} 
+              onUpdate={(newContent) => handleCommentUpdate(newContent, comment._id)}
+            />
+          ))}
       </div>
 
       <form
         onSubmit={async (e) => {
           e.preventDefault();
-          if (commentContent.length < 2) return;
+          if (commentContent.trim().length < 2) return;
           setLoading(true);
           try {
-            const response = await createCommentApi(commentContent, post.id);
-            if (response.message) {
+            const response = await createCommentApi(commentContent, post._id);
+            if (response.message === "success") {
               setComments((prev) => [...prev, response.comment]);
               setCommentContent("");
             }
@@ -136,18 +132,18 @@ export default function PostCard({ post, commentLimit, callback }) {
             setLoading(false);
           }
         }}
-        className="flex items-center gap-2 mt-4 bg-[#F0F2F5] rounded-full px-4 py-1"
+        className="flex items-center gap-2 bg-[#F0F2F5] rounded-full px-4 py-1"
       >
         <input
           value={commentContent}
           onChange={(e) => setCommentContent(e.target.value)}
           placeholder="Write a comment..."
-          className="bg-transparent border-none focus:ring-0 flex-1 text-sm py-2"
+          className="bg-transparent border-none focus:ring-0 flex-1 text-sm py-2 outline-none"
         />
         <button
           type="submit"
           disabled={loading || commentContent.length < 2}
-          className="text-[#1877F2] cursor-pointer text-sm hover:text-blue-800 border-none disabled:text-gray-400 "
+          className="text-[#1877F2] font-bold text-sm disabled:text-gray-400 cursor-pointer"
         >
           {loading ? "..." : "Post"}
         </button>

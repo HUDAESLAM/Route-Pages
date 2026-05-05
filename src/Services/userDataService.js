@@ -131,3 +131,18 @@ export async function toggleBookmark(postId) {
     return error.response?.data;
   }
 }
+
+export async function getBookmark() {
+  const token = localStorage.getItem("token");
+  try {
+    const { data } = await axios.get(`${baseURL}/users/bookmarks`, {
+      headers: {
+        token: token,
+      },
+    });
+    return data;
+  } catch (error) {
+    console.error("Error fetching bookmarks:", error.response?.data);
+    return error.response?.data;
+  }
+}

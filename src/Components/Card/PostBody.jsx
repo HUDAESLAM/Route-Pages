@@ -5,7 +5,7 @@ export default function PostBody({ body, image }) {
 
   return (
     <>
-      {body && <h2 className="mb-2">{body}</h2>}
+      {body && <h2 className="mb-2 ">{body}</h2>}
 
       {image && (
         <>

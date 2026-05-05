@@ -7,6 +7,7 @@ import CreatePost from "../Components/CreatePost.jsx";
 export default function FeedPage() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  
 
   async function getAllPosts() {
     const response = await getAllPostsApi();

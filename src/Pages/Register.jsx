@@ -51,7 +51,7 @@ export default function Register() {
   }
 
   return (
-    <div className="bg-white shadow-2xl rounded-2xl py-10 px-6 min-w-md mx-auto">
+    <div className="bg-white shadow-2xl rounded-2xl py-10 mt-10 px-6 min-w-md mx-auto">
       <h1 className="text-2xl mb-6">Register Now!</h1>
       <form className="flex-col flex gap-4" onSubmit={handleSubmit(signUp)}>
         <Input

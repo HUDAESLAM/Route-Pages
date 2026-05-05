@@ -30,7 +30,7 @@ export default function PostDetails() {
 
   return (
     <>
-      <div className="w-4/6 mx-auto">
+      <div className="w-4/6 mx-auto pt-20">
         {post ? (
           <PostCard
             post={post}

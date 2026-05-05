@@ -45,7 +45,7 @@ export default function SuggestedFriends() {
 };
 
   return <>
-  <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sticky top-20">
+  <div className="bg-white rounded-2xl shadow-sm border border-gray-200 p-5 sticky ">
       <div className="flex justify-between items-center mb-5">
         <h4 className="font-bold text-gray-800 text-lg">Suggested Friends</h4>
         <span className="bg-blue-50 text-blue-600 text-xs font-bold px-2.5 py-1 rounded-full">
@@ -105,7 +105,7 @@ export default function SuggestedFriends() {
         {suggestions.length > 5 && (
           <Link
             to="/all-suggestions"
-            className="text-blue-600 text-sm font-bold text-center mt-2  block"
+            className="text-blue-600 text-sm font-bold text-center mt-2 block"
           >
             See more suggestions
           </Link>
